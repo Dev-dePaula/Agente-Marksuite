@@ -1,0 +1,14 @@
+# segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dados locais e logs (sales-kb.json e modules.json são versionados)
+data/*
+!data/sales-kb.json
+!data/modules.json
+
+node_modules/
+*.log

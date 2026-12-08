@@ -1,0 +1,22 @@
+[
+  { "id": "faturacao", "name": "Facturação certificável (Angola)", "category": "Financeiro",
+    "description": "10 tipos de documento (factura, factura-recibo, nota de crédito, pró-forma, guia de transporte...), numeração sequencial, hash encadeado, IVA, retenção, IVA cativo, encargos de mora e notificações ao cliente por WhatsApp/e-mail.",
+    "pros": ["Documentos emitidos imutáveis, corrigidos por nota de crédito", "Lembretes de cobrança automáticos", "Apuramento de IVA"], "cons": ["Ainda não validado pela AGT"] },
+  { "id": "contabilidade", "name": "Contabilidade", "category": "Financeiro",
+    "description": "Partidas dobradas, plano de contas, balancete, DRE, balanço, razão e estimativa de impostos. A facturação lança automaticamente.",
+    "pros": ["Lançamentos automáticos a partir da facturação", "Relatórios em tempo real"], "cons": ["Impostos são valores de gestão; a declaração oficial deve ser validada por contabilista certificado"] },
+  { "id": "crm", "name": "CRM e prospecção", "category": "Comercial",
+    "description": "Funil de oportunidades, prioridade e mapa de influência, rascunhos de mensagens com IA e prospecção por IA.",
+    "pros": ["Mostra propostas paradas", "Memória corporativa dos fechos"], "cons": [] },
+  { "id": "projectos", "name": "Projectos e operações", "category": "Operações",
+    "description": "Projectos com risco calculado, processos com SLA, plano de melhoria e responsáveis.",
+    "pros": ["Alerta de projectos em risco ou atrasados"], "cons": [] },
+  { "id": "pessoas", "name": "Pessoas e Universidade", "category": "Pessoas",
+    "description": "Colaboradores, desempenho e capacidade (sobrecarga) e cursos internos.", "pros": ["Detecta sobrecarga de equipa"], "cons": [] },
+  { "id": "decisoes", "name": "Decisões, OKR e Central de Análise", "category": "Gestão",
+    "description": "Decisões com justificação e memória corporativa, OKR, KPIs diários, alertas e insights por IA.",
+    "pros": ["Painel único do Director-Geral", "Alertas de variação adversa"], "cons": [] },
+  { "id": "seguranca", "name": "Segurança e multi-empresa", "category": "Plataforma",
+    "description": "Cada empresa tem o seu ERP isolado, perfis de acesso (Director-Geral, CFO, Comercial, Projectos, Pessoas), 2FA e bloqueio automático de ataques.",
+    "pros": ["Isolamento total entre empresas", "2FA opcional"], "cons": [] }
+]

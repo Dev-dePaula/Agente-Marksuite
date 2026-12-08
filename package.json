@@ -1,0 +1,12 @@
+{
+  "name": "agente-marksuite",
+  "version": "0.1.0",
+  "description": "Prototipo: agente de WhatsApp (Mark Suite) que opera as regras de negocio do MarkSuite ERP (facturacao AGT, contabilidade, CRM, cobranca) com Gemini + SQLite",
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/server.js",
+    "seed": "node --env-file=.env src/seed.js --reset",
+    "test": "node --test test/"
+  },
+  "engines": { "node": ">=22" }
+}

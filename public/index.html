@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulador WhatsApp · Mark Suite</title>
+<style>
+  :root { --bg:#efeae2; --me:#d9fdd3; --bot:#fff; --head:#075e54; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:#d1d7db; display:flex; justify-content:center; height:100vh; }
+  #app { width:100%; max-width:480px; display:flex; flex-direction:column; background:var(--bg); }
+  header { background:var(--head); color:#fff; padding:10px 16px; font-weight:600; }
+  header small { display:block; font-weight:400; opacity:.8; font-size:12px; }
+  header select { margin-top:6px; width:100%; padding:6px; border-radius:6px; border:0; font-size:13px; }
+  #chat { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
+  .msg { flex-shrink:0; max-width:86%; padding:8px 10px; border-radius:8px; background:var(--bot); white-space:pre-wrap; line-height:1.35; box-shadow:0 1px 1px #0002; }
+  .me { align-self:flex-end; background:var(--me); }
+  .card { width:300px; max-width:92%; font-size:13px; }
+  .card h4 { margin:0 0 4px; font-size:14px; color:#075e54; }
+  .card table { width:100%; border-collapse:collapse; margin:6px 0; }
+  .card td { padding:2px 0; vertical-align:top; }
+  .card td.r { text-align:right; white-space:nowrap; }
+  .tot { font-weight:700; font-size:15px; }
+  .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; background:#eee; }
+  .tag.Vencida { background:#fde2e1; color:#b3261e; } .tag.Paga { background:#d9f3dd; color:#1b6e2d; } .tag.Rascunho { background:#fff2cc; color:#8a6d00; }
+  .kpi { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .kpi div { background:#f5f6f6; border-radius:6px; padding:6px; } .kpi b { display:block; font-size:14px; } .kpi span { color:#667; font-size:11px; }
+  .bad b { color:#b3261e; }
+  .hash { font-size:10px; color:#889; margin-top:4px; }
+  .chips { display:flex; gap:6px; padding:6px 10px 0; background:#f0f2f5; overflow-x:auto; }
+  .chips button { white-space:nowrap; background:#fff; color:#075e54; border:1px solid #cde; font-size:12px; padding:5px 9px; border-radius:14px; }
+  button { cursor:pointer; border:0; border-radius:6px; padding:8px 12px; background:#128c7e; color:#fff; font-size:14px; }
+  form { display:flex; gap:8px; padding:10px; background:#f0f2f5; }
+  input { flex:1; padding:10px; border:1px solid #ccc; border-radius:20px; font-size:15px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header>Mark Suite · Assistente virtual <small>simulador de WhatsApp (protótipo local) — fale como: (o Director-Geral recebe os avisos de fecho e usa /leads)</small>
+    <select id="who"></select>
+  </header>
+  <div id="chat"></div>
+  <div class="chips" id="chips"></div>
+  <form id="form">
+    <input id="text" placeholder="Digite uma mensagem" autocomplete="off" autofocus>
+    <button>Enviar</button>
+  </form>
+</div>
+<script>
+const chat = document.getElementById('chat'), who = document.getElementById('who');
+const kz = (n) => Number(n || 0).toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Kz';
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CHIPS = ['Como está a empresa hoje?', 'Facturas vencidas', 'Prazos fiscais', 'Pipeline comercial', 'Decisões pendentes', 'Projectos em risco', 'Balancete', 'Cobrança: o que seria enviado?'];
+let phone = '', poller;
+
+function add(html, cls = '') {
+  const d = document.createElement('div');
+  d.className = 'msg ' + cls;
+  d.innerHTML = html;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+  return d;
+}
+
+function render(item) {
+  if (item.type === 'text') return add(esc(item.text));
+  if (item.type === 'document') {
+    const d = item.doc;
+    const rows = d.linhas.map((l) => `<tr><td>${l.q} × ${esc(l.d)}</td><td class="r">${kz(l.net)}</td></tr>`).join('');
+    return add(`<h4>🧾 ${esc(d.tipo)} ${esc(d.numero)} <span class="tag ${esc(d.estado)}">${esc(d.estado)}</span></h4>
+      ${esc(d.empresa)}<br><b>${esc(d.cliente)}</b>${d.nif ? ' · NIF ' + esc(d.nif) : ''}<br>Emissão ${esc(d.emissao)} · Vence ${esc(d.vencimento)}
+      <table>${rows}
+        <tr><td>Subtotal</td><td class="r">${kz(d.subtotal)}</td></tr><tr><td>IVA</td><td class="r">${kz(d.iva)}</td></tr>
+        ${d.retencao ? `<tr><td>Retenção</td><td class="r">−${kz(d.retencao)}</td></tr>` : ''}
+        <tr class="tot"><td>Total</td><td class="r">${kz(d.total)}</td></tr>
+        ${d.pago ? `<tr><td>Pago</td><td class="r">${kz(d.pago)}</td></tr>` : ''}</table>
+      ${d.hash ? `<div class="hash">Hash ${esc(d.hash)} · não certificado AGT</div>` : ''}
+      ${d.link ? `<a href="${esc(d.link)}" target="_blank">Abrir ligação pública</a>` : ''}`, 'card');
+  }
+  if (item.type === 'module') {
+    const m = item.module;
+    return add(`<h4>${esc(m.name)}</h4><span class="tag">${esc(m.category)}</span><br>${esc(m.description)}<br>👍 ${m.pros.map(esc).join(' · ')}${m.cons.length ? '<br>👎 ' + m.cons.map(esc).join(' · ') : ''}`, 'card');
+  }
+  if (item.type === 'kpis') {
+    const k = item.kpis;
+    return add(`<h4>📊 Painel</h4><div class="kpi">
+      <div><b>${kz(k.cash)}</b><span>Caixa</span></div><div><b>${kz(k.receivableOpen)}</b><span>A receber</span></div>
+      <div><b>${kz(k.revenue30)}</b><span>Receita 30d</span></div><div><b>${kz(k.cost30)}</b><span>Custos 30d</span></div>
+      <div class="${k.overdueCount ? 'bad' : ''}"><b>${kz(k.overdueTotal)}</b><span>Vencido (${k.overdueCount} doc.)</span></div><div><b>${kz(k.pipeline)}</b><span>Pipeline</span></div>
+      <div class="${k.projectsRisk ? 'bad' : ''}"><b>${k.projectsRisk}</b><span>Projectos em risco</span></div><div><b>${k.staleOpps} / ${k.pendingDecisions}</b><span>Propostas paradas / decisões</span></div></div>`, 'card');
+  }
+}
+
+async function send(text) {
+  if (!text || !phone) return;
+  add(esc(text), 'me');
+  const typing = add('digitando…');
+  try {
+    const r = await fetch('/api/message', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone, text, ad: who.selectedOptions[0]?.dataset.ad ? JSON.parse(who.selectedOptions[0].dataset.ad) : undefined }) });
+    const data = await r.json();
+    typing.remove();
+    (data.items || [{ type: 'text', text: 'Erro: ' + data.error }]).forEach(render);
+  } catch (err) { typing.remove(); add('Erro de conexão'); }
+}
+
+document.getElementById('form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const input = document.getElementById('text'), text = input.value.trim();
+  input.value = '';
+  send(text);
+});
+
+document.getElementById('chips').innerHTML = CHIPS.map((c) => `<button type="button">${esc(c)}</button>`).join('');
+document.getElementById('chips').addEventListener('click', (e) => { if (e.target.tagName === 'BUTTON') send(e.target.textContent); });
+
+function startPolling() { // mensagens assíncronas: cobrança automática, alertas
+  clearInterval(poller);
+  poller = setInterval(async () => {
+    try { (await (await fetch('/api/poll?phone=' + phone)).json()).items.forEach(render); } catch {}
+  }, 2000);
+}
+
+(async () => {
+  const users = await (await fetch('/api/users')).json();
+  who.innerHTML = users.map((u) => `<option value="${esc(u.phone)}">${esc(u.name)} — ${esc(u.role)} (+${esc(u.phone)})</option>`).join('')
+    + `<option value="244999999999" data-ad="${esc(JSON.stringify({ headline: 'Facturas, cobranças e contabilidade num só sistema', body: 'Experimente o MarkSuite 30 dias' }))}">Cliente do anúncio (agente de vendas)</option>`
+    + '<option value="244988888888">Cliente sem anúncio (agente de vendas)</option>';
+  phone = who.value; startPolling();
+  who.addEventListener('change', () => { phone = who.value; chat.innerHTML = ''; add('Agora a conversar como ' + esc(who.selectedOptions[0].textContent)); startPolling(); });
+})();
+</script>
+</body>
+</html>
