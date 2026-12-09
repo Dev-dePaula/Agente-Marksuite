@@ -72,6 +72,7 @@ O agente de vendas responde primeiro **sem IA**: `src/router.js` reconhece sauda
 - **`SITE_URL`** (.env): endereço usado no link do teste grátis (`{site}/home/teste`).
 - **Falar com a equipa**: com IA, ela recolhe os dados e faz o cadastro; sem IA, a equipa é avisada na hora com o número do cliente e o lead fica registado (`/r`, `/devolver` funcionam).
 - O simulador (`/`) mostra os botões e as listas.
+- **Produção**: ponha `SEED_DEMO=0` no `.env` antes do primeiro arranque. Sem isso, um banco vazio recebe dados de demonstração (utilizadores fictícios), e com um `WA_TOKEN` real o agente podia enviar mensagens a esses números.
 
 ## WhatsApp real
 Preencha `WA_TOKEN`, `WA_PHONE_NUMBER_ID`, `WA_VERIFY_TOKEN`, `WA_APP_SECRET` e `PUBLIC_URL` (túnel). O webhook `/webhook/whatsapp` recusa pedidos
