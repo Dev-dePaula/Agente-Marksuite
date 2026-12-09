@@ -43,10 +43,10 @@ test('teste grátis: 7 dias, sem cartão, link do site', () => {
 
 test('AGT: responde com franqueza e nunca diz que está certificado', () => {
   const b = body(route(sess(4), 'é certificado pela AGT?', undefined, false));
-  assert.match(b, /ainda não está validada pela AGT/);
+  assert.match(b, /está em processo/); assert.match(b, /não têm valor fiscal/); assert.ok(!/garant[eo]u? (a )?(aprova|certifica)/i.test(b));
   for (const e of faq.faq) if (e.resposta) assert.ok(!/(está|é|foi) (certificad|validad)[oa]/i.test(e.resposta.replace(/não está validad[oa]/gi, '')), e.id);
   const fat = body(route(sess(4), 'facturação', undefined, false));
-  assert.match(fat, /Ainda não está validado pela AGT/);
+  assert.match(fat, /Certificação AGT em processo/); assert.match(fat, /não têm valor fiscal/);
 });
 
 test('módulo: mostra pontos, preço avulso e planos onde está incluído', () => {
