@@ -10,7 +10,11 @@ import { seed, isEmpty } from './seed.js';
 import { TYPES, kz } from './rules.js';
 import { allowed } from './access.js';
 
-if (isEmpty()) { seed(); console.log('Banco vazio: dados de demonstração criados.'); }
+// SEED_DEMO=0 (produção): não cria empresa nem utilizadores de demonstração, para nunca enviar WhatsApp a números fictícios
+if (isEmpty()) {
+  if (process.env.SEED_DEMO === '0') console.log('Banco vazio: modo produção (SEED_DEMO=0), sem dados de demonstração.');
+  else { seed(); console.log('Banco vazio: dados de demonstração criados.'); }
+}
 
 const PORT = Number(process.env.PORT || 3000);
 const HOST = process.env.HOST || '127.0.0.1'; // só este computador; o túnel liga-se por aqui
