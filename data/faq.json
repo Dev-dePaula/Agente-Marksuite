@@ -1,6 +1,6 @@
 {
   "_nota": "Base de respostas do modo híbrido (menu e perguntas frequentes), respondidas SEM IA. Para mudar uma resposta, edite o texto aqui. Entradas com \"resposta\": null ainda não têm informação confirmada: o agente diz que um colega confirma. {site} é substituído por SITE_URL do .env.",
-  "boas_vindas": "Olá! 👋 Sou o assistente do *MarkSuite*, o sistema de gestão (ERP) para empresas em Angola: facturação, finanças, projectos, equipa e decisões num só sítio, em Kwanzas.\n\nEm que posso ajudar?",
+  "boas_vindas": "Olá! 👋 Somos da equipa *MarkSuite*, o sistema de gestão (ERP) para empresas em Angola: facturação, finanças, projectos, equipa e decisões num só sítio.\n\nEm que posso ajudar?",
   "planos": {
     "start": ["crm", "fat", "fin", "proj", "pes"],
     "business": ["cont", "ops", "decisoes", "bi", "analise"],

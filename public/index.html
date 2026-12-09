@@ -38,7 +38,7 @@
 </head>
 <body>
 <div id="app">
-  <header>Mark Suite <small id="sub" hidden>simulador de WhatsApp (modo programador) — fale como: (o Director-Geral recebe os avisos de fecho e usa /leads)</small>
+  <header>Mark Suite
     <select id="who" hidden></select>
   </header>
   <div id="chat"></div>
@@ -134,7 +134,7 @@ function startPolling() { // mensagens assíncronas: cobrança automática, aler
     phone = localStorage.getItem('mk_phone') || '2449' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0');
     localStorage.setItem('mk_phone', phone); startPolling(); return;
   }
-  document.getElementById('sub').hidden = false; who.hidden = false;
+  who.hidden = false;
   const users = await (await fetch('/api/users')).json();
   who.innerHTML = users.map((u) => `<option value="${esc(u.phone)}">${esc(u.name)} — ${esc(u.role)} (+${esc(u.phone)})</option>`).join('')
     + `<option value="244999999999" data-ad="${esc(JSON.stringify({ headline: 'Facturas, cobranças e contabilidade num só sistema', body: 'Experimente o MarkSuite 7 dias' }))}">Cliente do anúncio (agente de vendas)</option>`
