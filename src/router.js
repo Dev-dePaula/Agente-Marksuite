@@ -35,7 +35,7 @@ const PLAN_NAMES = { start: 'Start', business: 'Business', enterprise: 'Enterpri
 
 export function menu(welcome = false) {
   return listMsg(welcome ? FAQ.boas_vindas : 'Escolha uma opção:', 'Ver opções', [
-    ['preco', 'Preços e planos', 'Módulo avulso e pacotes'],
+    ['preco', 'Preços e planos', 'Start, Business e Enterprise'],
     ['modulos', 'Módulos', 'Os 15 módulos do sistema'],
     ['teste', 'Teste grátis 7 dias', 'Sem cartão, sem compromisso'],
     ['pagamento', 'Como pagar', 'Transferência por IBAN'],
@@ -47,7 +47,7 @@ export function menu(welcome = false) {
 
 export function priceText() {
   const p = KB.precos, [s, b, e] = p.planos;
-  return `*Preços* (Kz por mês)\n\n• Módulo avulso: *${kzf(p.modulo_avulso.preco)}*\n• *${s.nome}* (${s.modulos} módulos): *${kzf(s.preco)}*, com ${s.inclui}\n• *${b.nome}* (${b.modulos} módulos): *${kzf(b.preco)}*\n• *${e.nome}* (${e.modulos} módulos, todos): *${kzf(e.preco)}*\n\nOs planos custam o mesmo que somar módulos avulsos: não há desconto de pacote. Teste grátis de 7 dias, sem cartão. Sobre IVA ou uma proposta à medida, um colega confirma.`;
+  return `*Preços* (Kz por mês)\n\n• *${s.nome}* (${s.modulos} módulos): *${kzf(s.preco)}*, com ${s.inclui}\n• *${b.nome}* (${b.modulos} módulos): *${kzf(b.preco)}*\n• *${e.nome}* (${e.modulos} módulos, todos): *${kzf(e.preco)}*\n\nTeste grátis de 7 dias, sem cartão. Sobre IVA ou uma proposta à medida, um colega confirma.`;
 }
 
 export function moduleText(m) {
@@ -55,7 +55,7 @@ export function moduleText(m) {
   const order = Object.keys(PLAN_NAMES), from = order.slice(first >= 0 ? first : 0);
   const price = KB.precos, planPrice = (k) => kzf(price.planos.find((x) => x.nome === PLAN_NAMES[k]).preco);
   const incl = from.map((k) => `${PLAN_NAMES[k]} (${planPrice(k)})`).join(', ');
-  return `*${m.nome}*\n_${m.tag}_\n\n${m.pontos.map((x) => '• ' + x).join('\n')}${m.nota ? '\n\n' + m.nota : ''}\n\n💰 Avulso: ${kzf(price.modulo_avulso.preco)}/mês. Incluído nos planos ${incl}.`;
+  return `*${m.nome}*\n_${m.tag}_\n\n${m.pontos.map((x) => '• ' + x).join('\n')}${m.nota ? '\n\n' + m.nota : ''}\n\n💰 Incluído nos planos ${incl}.`;
 }
 
 const fill = (t) => t.replaceAll('{site}', site());
