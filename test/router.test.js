@@ -9,7 +9,8 @@ const { getSession } = await import('../src/store.js');
 const { route, menu, norm, fallbackItems } = await import('../src/router.js');
 const { handleMessage } = await import('../src/agent.js');
 const { leadOf } = await import('../src/sales.js');
-const faq = JSON.parse((await import('node:fs')).readFileSync(new URL('../data/faq.json', import.meta.url), 'utf8'));
+import { readFileSync } from 'node:fs';
+const faq = JSON.parse(readFileSync(new URL('../data/faq.json', import.meta.url), 'utf8'));
 
 seed({ reset: true });
 const sess = (n) => getSession('wa:2449' + String(n).padStart(8, '0'));
@@ -29,8 +30,8 @@ test('saudação abre o menu com 7 opções', () => {
 test('preços: tabela do site, sem inventar desconto', () => {
   for (const t of ['quanto custa?', 'Qual o preço', 'planos', 'Quanto custa o plano Start?']) {
     const b = body(route(sess(2), t, undefined, false));
-    for (const v of ['15.990', '79.950', '159.900', '239.850']) assert.ok(b.includes(v), `${t}: falta ${v}`);
-    assert.match(b, /não há desconto de pacote/);
+    for (const v of ['79.950', '159.900', '239.850']) assert.ok(b.includes(v), `${t}: falta ${v}`);
+    assert.ok(!/avulso/i.test(b), 'não existe módulo avulso');
   }
 });
 
@@ -49,9 +50,9 @@ test('AGT: responde com franqueza e nunca diz que está certificado', () => {
   assert.match(fat, /Certificação AGT em processo/); assert.match(fat, /não têm valor fiscal/);
 });
 
-test('módulo: mostra pontos, preço avulso e planos onde está incluído', () => {
+test('módulo: mostra pontos e os planos onde está incluído (sem preço avulso)', () => {
   const crm = body(route(sess(5), 'crm', undefined, false));
-  assert.match(crm, /15\.990 Kz\/mês/); assert.match(crm, /Start \(79\.950 Kz\), Business \(159\.900 Kz\), Enterprise \(239\.850 Kz\)/);
+  assert.ok(!/avulso|\b15\.990\b/i.test(crm)); assert.match(crm, /Start \(79\.950 Kz\), Business \(159\.900 Kz\), Enterprise \(239\.850 Kz\)/);
   const ops = body(route(sess(5), 'operações', undefined, false));
   assert.match(ops, /Business \(159\.900 Kz\), Enterprise \(239\.850 Kz\)/); assert.ok(!/Start \(/.test(ops));
   const uni = body(route(sess(5), 'universidade', undefined, false));
@@ -127,4 +128,11 @@ test('nenhuma resposta fala em 30 dias nem promete desconto', () => {
   const t = JSON.stringify(faq);
   assert.ok(!/30 dias/.test(t));
   assert.ok(!/(temos|há|damos) desconto/i.test(t.replace(/não há desconto/gi, '')));
+});
+
+test('não existe módulo avulso em nenhuma resposta nem na base de vendas', () => {
+  const kb = (await_kb => await_kb)(JSON.parse(readFileSync(new URL('../data/sales-kb.json', import.meta.url), 'utf8')));
+  const txt = JSON.stringify(faq) + JSON.stringify(kb.precos);
+  assert.ok(!/avulso|\b15\.990\b|\b15990\b/i.test(txt.replace(/NÃO há compra de módulos avulsos[^"]*/g, '')));
+  assert.equal(kb.precos.modulo_avulso, undefined);
 });

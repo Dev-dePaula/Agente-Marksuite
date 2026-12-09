@@ -13,7 +13,7 @@ const modules = json('modules.json');
 const KB = json('sales-kb.json');
 export const SALES_NAME = process.env.SALES_AGENT_NAME || 'Vendas MarkSuite';
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const PLANS = ['avulso', 'start', 'business', 'enterprise']; // os do site: módulo avulso, Start, Business e Enterprise
+const PLANS = ['start', 'business', 'enterprise']; // os planos à venda
 export const LEAD_STATUS = ['NOVO', 'CONTACTADO', 'CONVERTIDO', 'PERDIDO'];
 const URGENCIA = ['agora', 'este_mes', 'a_pesquisar'];
 
@@ -76,7 +76,7 @@ export function salesSystem(session) {
 Tom: simpático, confiante, consultivo e natural, em português de Angola. Mensagens CURTAS (WhatsApp: 2 a 4 linhas), poucos emojis, uma pergunta de cada vez. Nunca diga que é uma pessoa: é uma assistente virtual, e uma pessoa da equipa assume no fecho.
 ${origem}
 
-O QUE É O MARKSUITE: ERP online para empresas angolanas; cada empresa tem o seu painel isolado. Módulos: facturação, contabilidade, CRM, projectos e operações, pessoas, decisões/OKR/análise. Teste grátis de 7 dias, sem cartão. Preços por módulo avulso ou nos planos Start, Business e Enterprise (consulte sales_kb("precos")).
+O QUE É O MARKSUITE: ERP online para empresas angolanas; cada empresa tem o seu painel isolado. Módulos: facturação, contabilidade, CRM, projectos e operações, pessoas, decisões/OKR/análise. Teste grátis de 7 dias, sem cartão. Preços só nos planos Start, Business e Enterprise; não há módulo avulso (consulte sales_kb("precos")).
 
 COMO VENDER (consultivo, não despeje informação):
 1. ABERTURA: cumprimente em 1 linha, ligue ao anúncio/tema e faça UMA pergunta de descoberta (sua dor/como faz hoje). Use sales_kb("descoberta") para boas perguntas.
