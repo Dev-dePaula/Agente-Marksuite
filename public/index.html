@@ -123,7 +123,7 @@ function startPolling() { // mensagens assíncronas: cobrança automática, aler
 (async () => {
   const users = await (await fetch('/api/users')).json();
   who.innerHTML = users.map((u) => `<option value="${esc(u.phone)}">${esc(u.name)} — ${esc(u.role)} (+${esc(u.phone)})</option>`).join('')
-    + `<option value="244999999999" data-ad="${esc(JSON.stringify({ headline: 'Facturas, cobranças e contabilidade num só sistema', body: 'Experimente o MarkSuite 30 dias' }))}">Cliente do anúncio (agente de vendas)</option>`
+    + `<option value="244999999999" data-ad="${esc(JSON.stringify({ headline: 'Facturas, cobranças e contabilidade num só sistema', body: 'Experimente o MarkSuite 7 dias' }))}">Cliente do anúncio (agente de vendas)</option>`
     + '<option value="244988888888">Cliente sem anúncio (agente de vendas)</option>';
   phone = who.value; startPolling();
   who.addEventListener('change', () => { phone = who.value; chat.innerHTML = ''; add('Agora a conversar como ' + esc(who.selectedOptions[0].textContent)); startPolling(); });

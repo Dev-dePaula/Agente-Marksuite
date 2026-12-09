@@ -65,7 +65,14 @@ export function receiveWebhook(req, res, raw) {
 
 async function processMessage(m) {
   const from = m.from;
-  if (m.type !== 'text') return void (await sendText(from, 'Por enquanto só entendo mensagens de texto 🙂 Escreva o que precisa.'));
+  if (m.type !== 'text') {
+    const msg = m.type === 'audio'
+      ? 'Recebi o seu áudio 🙂 Ainda não consigo ouvir áudios por aqui. Pode escrever em poucas palavras o que precisa?'
+      : ['image', 'document', 'video', 'sticker'].includes(m.type)
+        ? 'Recebi o seu ficheiro 🙂 Por aqui só consigo ler texto. Pode escrever o que precisa?'
+        : 'Por enquanto só entendo mensagens de texto 🙂 Escreva o que precisa.';
+    return void (await sendText(from, msg));
+  }
   busyN.set(from, (busyN.get(from) || 0) + 1);
   const s = getSession(PREFIX + from);
   wake(s);
