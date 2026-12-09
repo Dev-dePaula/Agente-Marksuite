@@ -51,11 +51,11 @@ http.createServer(async (req, res) => {
     if (req.method === 'GET' && url.pathname.startsWith('/d/')) return publicDoc(res, url.pathname.slice(3));
     if (url.pathname === '/api/users') return json(res, allUsers()); // só simulador: escolher com quem conversar
     if (req.method === 'POST' && url.pathname === '/api/message') {
-      const { phone, text, ad } = await readBody(req);
+      const { phone, text, ad, choice } = await readBody(req);
       if (!phone || !text) return json(res, { error: 'phone e text são obrigatórios' }, 400);
       const s = getSession(PREFIX + phone);
       if (ad?.headline && !s.ad) s.ad = { headline: String(ad.headline).slice(0, 150), body: String(ad.body || '').slice(0, 300) }; // simula Click-to-WhatsApp
-      const reply = await handleMessage(s, String(text).slice(0, 2000));
+      const reply = await handleMessage(s, String(text).slice(0, 2000), choice ? String(choice).slice(0, 200) : undefined);
       return json(res, { items: orderItems(drain(s), reply) });
     }
     if (url.pathname === '/api/poll') { // mensagens assíncronas (cobrança automática, alertas)

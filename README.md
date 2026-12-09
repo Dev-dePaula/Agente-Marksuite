@@ -63,6 +63,16 @@ confirmação; repetir na mesma mensagem não conta. Os rascunhos não precisam 
 - `src/whatsapp.js` + `src/wa-api.js`: webhook da Meta e envio · `src/scheduler.js`: rotinas · `src/server.js`: HTTP · `src/seed.js`: dados de demonstração
 - `public/index.html`: simulador de WhatsApp · `test/`: testes (`node --test`)
 
+## Modo híbrido (menu, botões e perguntas frequentes)
+
+O agente de vendas responde primeiro **sem IA**: `src/router.js` reconhece saudações, escolhas de botões/listas e perguntas frequentes e responde com os textos de `data/faq.json`. Só o texto livre que nenhuma regra apanha vai para o modelo (Gemini). Sem `GEMINI_API_KEY`, o agente continua a funcionar pelo menu.
+
+- **Mudar uma resposta**: edite o texto em `data/faq.json` e reinicie. Entradas com `"resposta": null` ainda não têm informação confirmada: o agente diz que um colega confirma (preencha-as quando tiver a resposta).
+- **Preços** vêm de `data/sales-kb.json` (`precos`); a lista de módulos de cada plano está em `faq.json` (`planos`).
+- **`SITE_URL`** (.env): endereço usado no link do teste grátis (`{site}/home/teste`).
+- **Falar com a equipa**: com IA, ela recolhe os dados e faz o cadastro; sem IA, a equipa é avisada na hora com o número do cliente e o lead fica registado (`/r`, `/devolver` funcionam).
+- O simulador (`/`) mostra os botões e as listas.
+
 ## WhatsApp real
 Preencha `WA_TOKEN`, `WA_PHONE_NUMBER_ID`, `WA_VERIFY_TOKEN`, `WA_APP_SECRET` e `PUBLIC_URL` (túnel). O webhook `/webhook/whatsapp` recusa pedidos
 sem assinatura válida. Os números dos utilizadores têm de existir em `users` (formato `244923000001`); sem isso o Mark Suite não responde com dados.

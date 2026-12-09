@@ -15,6 +15,8 @@
   #chat { flex:1; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; }
   .msg { flex-shrink:0; max-width:86%; padding:8px 10px; border-radius:8px; background:var(--bot); white-space:pre-wrap; line-height:1.35; box-shadow:0 1px 1px #0002; }
   .me { align-self:flex-end; background:var(--me); }
+  .opts { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .opts button { border:1px solid #075e54; background:#fff; color:#075e54; border-radius:14px; padding:5px 10px; font-size:12px; cursor:pointer; }
   .card { width:300px; max-width:92%; font-size:13px; }
   .card h4 { margin:0 0 4px; font-size:14px; color:#075e54; }
   .card table { width:100%; border-collapse:collapse; margin:6px 0; }
@@ -77,6 +79,12 @@ function render(item) {
       ${d.hash ? `<div class="hash">Hash ${esc(d.hash)} · não certificado AGT</div>` : ''}
       ${d.link ? `<a href="${esc(d.link)}" target="_blank">Abrir ligação pública</a>` : ''}`, 'card');
   }
+  if (item.type === 'interactive') { // botões e listas do modo híbrido
+    const i = item.interactive, opts = i.type === 'button' ? i.action.buttons.map((b) => b.reply) : i.action.sections.flatMap((s) => s.rows);
+    const el = add(esc(i.body.text).replace(/\*([^*]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>') + '<div class="opts">' + opts.map((o) => `<button type="button" data-id="${esc(o.id)}">${esc(o.title)}</button>`).join('') + '</div>', 'card');
+    el.querySelectorAll('.opts button').forEach((b) => b.addEventListener('click', () => send(b.textContent, b.dataset.id)));
+    return el;
+  }
   if (item.type === 'module') {
     const m = item.module;
     return add(`<h4>${esc(m.name)}</h4><span class="tag">${esc(m.category)}</span><br>${esc(m.description)}<br>👍 ${m.pros.map(esc).join(' · ')}${m.cons.length ? '<br>👎 ' + m.cons.map(esc).join(' · ') : ''}`, 'card');
@@ -91,12 +99,12 @@ function render(item) {
   }
 }
 
-async function send(text) {
+async function send(text, choice) {
   if (!text || !phone) return;
   add(esc(text), 'me');
   const typing = add('digitando…');
   try {
-    const r = await fetch('/api/message', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone, text, ad: who.selectedOptions[0]?.dataset.ad ? JSON.parse(who.selectedOptions[0].dataset.ad) : undefined }) });
+    const r = await fetch('/api/message', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ phone, text, choice, ad: who.selectedOptions[0]?.dataset.ad ? JSON.parse(who.selectedOptions[0].dataset.ad) : undefined }) });
     const data = await r.json();
     typing.remove();
     (data.items || [{ type: 'text', text: 'Erro: ' + data.error }]).forEach(render);
