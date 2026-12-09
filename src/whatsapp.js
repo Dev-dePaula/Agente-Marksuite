@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { getSession, saveSession, allSessions, PREFIX } from './store.js';
 import { handleMessage } from './agent.js';
-import { waEnabled, sendText } from './wa-api.js';
+import { waEnabled, sendText, waSend } from './wa-api.js';
 import { kz } from './rules.js';
 import { flush, wake, onStatus } from './delivery.js';
 
@@ -10,6 +10,7 @@ export { waEnabled };
 // Converte um item da outbox (formato do simulador) em mensagem real de WhatsApp
 async function deliver(to, it) {
     if (it.type === 'text') return sendText(to, it.text);
+    else if (it.type === 'interactive') return waSend(to, { type: 'interactive', interactive: it.interactive });
     else if (it.type === 'document') {
       const d = it.doc;
       return sendText(to, `🧾 *${d.tipo} ${d.numero}*\n${d.cliente}${d.nif ? ' (NIF ' + d.nif + ')' : ''}\nSubtotal ${kz(d.subtotal)} · IVA ${kz(d.iva)}${d.retencao ? ' · Retenção ' + kz(d.retencao) : ''}\n*Total ${kz(d.total)}*\nVence ${d.vencimento} · ${d.estado}${d.link ? '\n' + d.link : ''}`);
@@ -65,7 +66,9 @@ export function receiveWebhook(req, res, raw) {
 
 async function processMessage(m) {
   const from = m.from;
-  if (m.type !== 'text') {
+  // Toque num botão ou item de lista: o id diz a opção; o título serve de texto para o histórico
+  const picked = m.type === 'interactive' ? (m.interactive?.button_reply || m.interactive?.list_reply) : null;
+  if (m.type !== 'text' && !picked) {
     const msg = m.type === 'audio'
       ? 'Recebi o seu áudio 🙂 Ainda não consigo ouvir áudios por aqui. Pode escrever em poucas palavras o que precisa?'
       : ['image', 'document', 'video', 'sticker'].includes(m.type)
@@ -78,7 +81,7 @@ async function processMessage(m) {
   wake(s);
   try {
     if (m.referral && !s.ad) s.ad = { headline: String(m.referral.headline || '').slice(0, 150), body: String(m.referral.body || '').slice(0, 300), url: m.referral.source_url || null, sourceId: m.referral.source_id || null };
-    const reply = await handleMessage(s, m.text.body);
+    const reply = await handleMessage(s, picked ? String(picked.title || picked.id) : m.text.body, picked?.id);
     if (reply) s.outbox.unshift({ type: 'text', text: reply }); // texto primeiro, cartões depois
     saveSession(s);
   } finally { busyN.set(from, busyN.get(from) - 1); }

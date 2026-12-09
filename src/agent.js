@@ -7,6 +7,7 @@ import * as Notify from './notify.js';
 import * as Crm from './crm.js';
 import * as Analytics from './analytics.js';
 import * as Master from './masterdata.js';
+import { route, fallbackItems } from './router.js';
 import { salesSystem, SALES_DECL, runSalesTool, onHandoffMessage, isOwner, ownerCommand } from './sales.js';
 
 const MODEL = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
@@ -400,13 +401,18 @@ const tooMany = (phone) => { const now = Date.now(), a = (hits.get(phone) || [])
 export const BUSY = 'Recebi muitas mensagens seguidas. A nossa equipa vai entrar em contacto consigo em breve.';
 
 // Uma mensagem por vez por utilizador (evita histórico embaralhado) e, se der erro, desfaz o histórico dessa rodada
-export function handleMessage(session, text) {
+export function handleMessage(session, text, choice) {
   const phone = session.id.slice(3);
   const run = async () => {
     if (isOwner(phone) && text.trim().startsWith('/')) return ownerCommand(text); // comandos do dono
     if (!session.user) { // prospect
       if (session.handoff) return onHandoffMessage(session, text); // já com uma pessoa: o modelo não responde
       if (tooMany(phone)) return BUSY;
+      // Modo híbrido: menu, botões e perguntas frequentes primeiro; só o texto livre vai para a IA
+      const aiOn = !!process.env.GEMINI_API_KEY, r = route(session, text, choice, aiOn);
+      if (r?.items) { session.outbox.push(...r.items); saveSession(session); return null; }
+      if (r?.ai) text = r.ai;
+      else if (!aiOn) { session.outbox.push(...fallbackItems()); saveSession(session); return null; }
     }
     const mark = session.history.length;
     try { const reply = await converse(session, text); saveSession(session); return reply; }
