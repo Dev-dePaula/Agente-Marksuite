@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Simulador WhatsApp · Mark Suite</title>
+<title>Mark Suite</title>
 <style>
   :root { --bg:#efeae2; --me:#d9fdd3; --bot:#fff; --head:#075e54; }
   * { box-sizing: border-box; }
@@ -38,8 +38,8 @@
 </head>
 <body>
 <div id="app">
-  <header>Mark Suite · Assistente virtual <small>simulador de WhatsApp (protótipo local) — fale como: (o Director-Geral recebe os avisos de fecho e usa /leads)</small>
-    <select id="who"></select>
+  <header>Mark Suite <small id="sub" hidden>simulador de WhatsApp (modo programador) — fale como: (o Director-Geral recebe os avisos de fecho e usa /leads)</small>
+    <select id="who" hidden></select>
   </header>
   <div id="chat"></div>
   <div class="chips" id="chips"></div>
@@ -52,7 +52,8 @@
 const chat = document.getElementById('chat'), who = document.getElementById('who');
 const kz = (n) => Number(n || 0).toLocaleString('pt-PT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' Kz';
 const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const CHIPS = ['Como está a empresa hoje?', 'Facturas vencidas', 'Prazos fiscais', 'Pipeline comercial', 'Decisões pendentes', 'Projectos em risco', 'Balancete', 'Cobrança: o que seria enviado?'];
+const DEV = new URLSearchParams(location.search).has('dev'); // ?dev=1: escolher com quem conversar (Director-Geral, comandos /leads...)
+const CHIPS = DEV ? ['Como está a empresa hoje?', 'Facturas vencidas', 'Prazos fiscais', 'Pipeline comercial', 'Decisões pendentes', 'Projectos em risco', 'Balancete', 'Cobrança: o que seria enviado?'] : ['Olá', 'Preços', 'Teste grátis 7 dias', 'Falar com a equipa'];
 let phone = '', poller;
 
 function add(html, cls = '') {
@@ -129,6 +130,11 @@ function startPolling() { // mensagens assíncronas: cobrança automática, aler
 }
 
 (async () => {
+  if (!DEV) { // por defeito: conversa como um cliente novo (sem escolher utilizador)
+    phone = localStorage.getItem('mk_phone') || '2449' + String(Math.floor(Math.random() * 1e8)).padStart(8, '0');
+    localStorage.setItem('mk_phone', phone); startPolling(); return;
+  }
+  document.getElementById('sub').hidden = false; who.hidden = false;
   const users = await (await fetch('/api/users')).json();
   who.innerHTML = users.map((u) => `<option value="${esc(u.phone)}">${esc(u.name)} — ${esc(u.role)} (+${esc(u.phone)})</option>`).join('')
     + `<option value="244999999999" data-ad="${esc(JSON.stringify({ headline: 'Facturas, cobranças e contabilidade num só sistema', body: 'Experimente o MarkSuite 7 dias' }))}">Cliente do anúncio (agente de vendas)</option>`
