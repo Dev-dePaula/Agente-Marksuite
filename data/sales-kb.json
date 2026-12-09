@@ -1,40 +1,82 @@
 {
   "diferenciais": [
-    { "id": "tudo-num-so", "titulo": "Tudo num só sistema",
+    {
+      "id": "tudo-num-so",
+      "titulo": "Tudo num só sistema",
       "texto": "Facturação, contabilidade, CRM, projectos, pessoas, decisões/OKR e análise no mesmo painel. Cada factura emitida lança automaticamente na contabilidade (clientes, receita e IVA), sem digitar duas vezes.",
-      "para_quem": "quem hoje usa folhas Excel e vários programas separados" },
-    { "id": "feito-para-angola", "titulo": "Pensado para a realidade angolana",
+      "para_quem": "quem hoje usa folhas Excel e vários programas separados"
+    },
+    {
+      "id": "feito-para-angola",
+      "titulo": "Pensado para a realidade angolana",
       "texto": "Valores em kwanzas, IVA 14% por linha, regimes Geral/Simplificado/Exclusão, retenção na fonte, IVA cativo, NIF e BI, e um calendário fiscal com os prazos do IVA (Modelo 7), SAF-T, inventário e a facturação electrónica obrigatória prevista para 2027.",
-      "para_quem": "empresas que têm de cumprir as obrigações fiscais em Angola" },
-    { "id": "cobranca-automatica", "titulo": "Cobrança que se faz sozinha",
+      "para_quem": "empresas que têm de cumprir as obrigações fiscais em Angola"
+    },
+    {
+      "id": "cobranca-automatica",
+      "titulo": "Cobrança que se faz sozinha",
       "texto": "O sistema avisa o cliente por WhatsApp e e-mail quando a factura é emitida, quando está a vencer, quando vence e quando é paga. Pode cobrar multa e juros de mora configuráveis, e o cliente abre o documento por uma ligação segura.",
-      "para_quem": "quem perde tempo e dinheiro a perseguir pagamentos" },
-    { "id": "documentos-seguros", "titulo": "Documentos que não se adulteram",
+      "para_quem": "quem perde tempo e dinheiro a perseguir pagamentos"
+    },
+    {
+      "id": "documentos-seguros",
+      "titulo": "Documentos que não se adulteram",
       "texto": "Os documentos emitidos são imutáveis: ficam com numeração sequencial e hash encadeado, e qualquer correcção faz-se por nota de crédito. Há um painel de conformidade que detecta buracos na numeração e quebras na cadeia.",
-      "para_quem": "quem quer controlo e rasto de auditoria" },
-    { "id": "painel-direccao", "titulo": "Painel para quem decide",
+      "para_quem": "quem quer controlo e rasto de auditoria"
+    },
+    {
+      "id": "painel-direccao",
+      "titulo": "Painel para quem decide",
       "texto": "KPIs diários (caixa, receita, custos, a receber, vencido, pipeline), alertas quando algo piora, decisões com justificação guardada em memória corporativa e um assistente de IA que responde com os dados da própria empresa.",
-      "para_quem": "directores-gerais e sócios que querem ver a empresa num só ecrã" },
-    { "id": "seguranca-multiempresa", "titulo": "Segurança e empresas isoladas",
+      "para_quem": "directores-gerais e sócios que querem ver a empresa num só ecrã"
+    },
+    {
+      "id": "seguranca-multiempresa",
+      "titulo": "Segurança e empresas isoladas",
       "texto": "Cada empresa tem o seu ERP isolado das outras, com perfis de acesso (Director-Geral, CFO, Comercial, Projectos, Pessoas), autenticação em dois passos opcional, bloqueio automático de ataques e cópia de segurança diária.",
-      "para_quem": "grupos com várias empresas e quem se preocupa com a segurança dos dados" },
-    { "id": "teste-30-dias", "titulo": "Teste de 30 dias",
-      "texto": "Pode experimentar o sistema durante 30 dias antes de decidir, até com dados de demonstração para explorar todos os módulos.",
-      "para_quem": "quem quer ver funcionando antes de se comprometer" }
+      "para_quem": "grupos com várias empresas e quem se preocupa com a segurança dos dados"
+    },
+    {
+      "id": "teste-7-dias",
+      "titulo": "Teste grátis de 7 dias",
+      "texto": "Pode experimentar o sistema durante 7 dias, com todos os módulos liberados, sem cartão e sem compromisso. Os 7 dias começam no primeiro acesso. No fim do teste, a conta mantém os dados e os módulos base, e os outros módulos ativam-se quando quiser.",
+      "para_quem": "quem quer ver funcionando antes de se comprometer"
+    }
   ],
   "limites_honestos": [
     "A facturação ainda NÃO está validada/certificada pela AGT. Nunca afirmar o contrário; se for requisito do cliente, explicar com franqueza e passar à equipa.",
-    "Não há informação sobre preços, descontos, prazos de implementação, migração de dados, integrações bancárias ou contratos de suporte: isso é com a equipa comercial.",
+    "Preços: só pode citar a tabela de sales_kb(\"precos\"). Não há informação sobre descontos, promoções, prazos de implementação, migração de dados, integrações bancárias ou contratos de suporte: isso é com a equipa comercial. Não afirme se os valores incluem ou não IVA; se perguntarem, passe a um colega.",
     "Não se conhecem funcionalidades nem preços de outros sistemas: nunca afirmar o que um concorrente faz ou não faz."
   ],
   "objecoes": [
-    { "quando": "ja uso excel / folhas", "resposta": "Perguntar o que mais custa hoje (tempo a emitir, cobrar, fechar o mês). Mostrar que o MarkSuite elimina a digitação dupla e automatiza a cobrança. Propor o teste de 30 dias em paralelo, sem largar o que já usa." },
-    { "quando": "ja uso outro sistema (primavera, phc, sage, moloni, etc.)", "resposta": "Não criticar nem comparar funcionalidades de que não temos certeza. Perguntar o que esse sistema não resolve hoje e comparar só pelos critérios reais: tudo num só painel, cobrança automática por WhatsApp, calendário fiscal angolano, painel de direcção e teste de 30 dias. Sugerir testar lado a lado." },
-    { "quando": "e certificado pela agt / e legal", "resposta": "Responder com franqueza: ainda não está validado pela AGT. Explicar o que existe (numeração sequencial, hash encadeado, notas de crédito, painel de conformidade) e passar a um colega para falar de certificação e prazos." },
-    { "quando": "quanto custa / preco / desconto", "resposta": "Dizer que os planos são teste, básico, pro e empresarial e que a equipa comercial apresenta a proposta certa ao tamanho da empresa. Registar o lead e passar a um colega." },
-    { "quando": "e seguro / meus dados", "resposta": "Citar o que existe: empresa isolada das outras, perfis de acesso, 2FA opcional, bloqueio automático de ataques, cópia diária. Não prometer certificações que não conhecemos." },
-    { "quando": "preciso pensar / depois / agora nao", "resposta": "Sem pressão e sem falsa urgência. Oferecer o teste de 30 dias como forma de decidir sem risco e perguntar se pode a equipa contactá-lo mais tarde; registar o lead com urgência 'a_pesquisar'." },
-    { "quando": "quanto tempo para implementar / migrar dados", "resposta": "Não prometer prazos. Registar a necessidade e passar à equipa, que avalia o caso." }
+    {
+      "quando": "ja uso excel / folhas",
+      "resposta": "Perguntar o que mais custa hoje (tempo a emitir, cobrar, fechar o mês). Mostrar que o MarkSuite elimina a digitação dupla e automatiza a cobrança. Propor o teste de 7 dias em paralelo, sem largar o que já usa."
+    },
+    {
+      "quando": "ja uso outro sistema (primavera, phc, sage, moloni, etc.)",
+      "resposta": "Não criticar nem comparar funcionalidades de que não temos certeza. Perguntar o que esse sistema não resolve hoje e comparar só pelos critérios reais: tudo num só painel, cobrança automática por WhatsApp, calendário fiscal angolano, painel de direcção e teste de 7 dias. Sugerir testar lado a lado."
+    },
+    {
+      "quando": "e certificado pela agt / e legal",
+      "resposta": "Responder com franqueza: ainda não está validado pela AGT. Explicar o que existe (numeração sequencial, hash encadeado, notas de crédito, painel de conformidade) e passar a um colega para falar de certificação e prazos."
+    },
+    {
+      "quando": "quanto custa / preco / desconto",
+      "resposta": "Dar a tabela de sales_kb(\"precos\") de forma curta: módulo avulso 15.990 Kz/mês; Start (5 módulos) 79.950 Kz/mês; Business (10 módulos) 159.900 Kz/mês; Enterprise (15 módulos) 239.850 Kz/mês. Lembrar o teste grátis de 7 dias, sem cartão, e que a equipa confirma a proposta final. Não inventar descontos. Se quiser avançar, registar o lead e passar a um colega."
+    },
+    {
+      "quando": "e seguro / meus dados",
+      "resposta": "Citar o que existe: empresa isolada das outras, perfis de acesso, 2FA opcional, bloqueio automático de ataques, cópia diária. Não prometer certificações que não conhecemos."
+    },
+    {
+      "quando": "preciso pensar / depois / agora nao",
+      "resposta": "Sem pressão e sem falsa urgência. Oferecer o teste de 7 dias como forma de decidir sem risco e perguntar se pode a equipa contactá-lo mais tarde; registar o lead com urgência 'a_pesquisar'."
+    },
+    {
+      "quando": "quanto tempo para implementar / migrar dados",
+      "resposta": "Não prometer prazos. Registar a necessidade e passar à equipa, que avalia o caso."
+    }
   ],
   "descoberta": [
     "Que tipo de empresa tem e quantas pessoas usariam o sistema?",
@@ -44,9 +86,63 @@
     "Quando gostaria de começar?"
   ],
   "segmentos": [
-    { "perfil": "pequena empresa de serviços ou comércio", "foco": ["tudo-num-so", "cobranca-automatica", "teste-30-dias"] },
-    { "perfil": "empresa com contabilidade externa", "foco": ["feito-para-angola", "documentos-seguros", "tudo-num-so"] },
-    { "perfil": "director-geral ou sócio", "foco": ["painel-direccao", "seguranca-multiempresa"] },
-    { "perfil": "grupo com várias empresas", "foco": ["seguranca-multiempresa", "painel-direccao", "tudo-num-so"] }
-  ]
+    {
+      "perfil": "pequena empresa de serviços ou comércio",
+      "foco": [
+        "tudo-num-so",
+        "cobranca-automatica",
+        "teste-7-dias"
+      ]
+    },
+    {
+      "perfil": "empresa com contabilidade externa",
+      "foco": [
+        "feito-para-angola",
+        "documentos-seguros",
+        "tudo-num-so"
+      ]
+    },
+    {
+      "perfil": "director-geral ou sócio",
+      "foco": [
+        "painel-direccao",
+        "seguranca-multiempresa"
+      ]
+    },
+    {
+      "perfil": "grupo com várias empresas",
+      "foco": [
+        "seguranca-multiempresa",
+        "painel-direccao",
+        "tudo-num-so"
+      ]
+    }
+  ],
+  "precos": {
+    "moeda": "Kz por mês (kwanzas)",
+    "modulo_avulso": {
+      "preco": 15990,
+      "texto": "Cada módulo pode ser contratado em separado."
+    },
+    "planos": [
+      {
+        "nome": "Start",
+        "modulos": 5,
+        "preco": 79950,
+        "inclui": "CRM, Faturação, Financeiro, Projectos e Pessoas"
+      },
+      {
+        "nome": "Business",
+        "modulos": 10,
+        "preco": 159900
+      },
+      {
+        "nome": "Enterprise",
+        "modulos": 15,
+        "preco": 239850
+      }
+    ],
+    "pagamento": "Transferência por IBAN. O acesso é libertado depois de a equipa confirmar o pagamento.",
+    "nota": "Os planos custam o mesmo que somar módulos avulsos (5, 10 e 15 vezes 15.990 Kz): não há desconto de pacote, por isso não diga que há. O Start é o ponto de partida mais indicado para quem está a começar."
+  }
 }
